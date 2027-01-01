@@ -66,7 +66,7 @@ logs
 .nyc_output
 
 # Prisma
-prisma/migrations/
+# prisma/migrations/  <-- Migration files MUST be tracked in Git
 
 # Playwright
 playwright-report/
