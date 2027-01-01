@@ -361,34 +361,34 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(
         ref={ref}
         className={cn(
           'fixed inset-y-0 left-0 z-[var(--z-fixed)] bg-bg-elevated border-r border-border-primary transition-all duration-300',
-          'flex flex-col',
+          'flex flex-col h-full',
           collapsed ? 'w-16' : 'w-64',
           className
         )}
         {...props}
       >
         {/* Brand */}
-        <div className={cn('h-16 flex items-center justify-center border-b border-border-primary px-3', collapsed && 'justify-center')}>
+        <div className={cn('h-16 flex items-center justify-center border-b border-border-primary px-3 flex-shrink-0', collapsed && 'justify-center')}>
           {brand && (
             <Link
               href={brand.href}
               className={cn('flex items-center gap-2 font-semibold text-lg text-text-primary', collapsed && 'justify-center')}
               aria-label={brand.label}
             >
-              {brand.icon && <span className="h-7 w-7">{brand.icon}</span>}
-              {!collapsed && <span>{brand.label}</span>}
+              {brand.icon && <span className="h-7 w-7 flex-shrink-0">{brand.icon}</span>}
+              {!collapsed && <span className="truncate">{brand.label}</span>}
             </Link>
           )}
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Main navigation">
+        <nav className="flex-1 overflow-y-auto p-3 space-y-1 min-h-0" aria-label="Main navigation">
           {items.map((item) => renderItem(item))}
         </nav>
 
         {/* Footer - Collapse toggle */}
         {collapsible && (
-          <div className="p-3 border-t border-border-primary">
+          <div className="p-3 border-t border-border-primary flex-shrink-0">
             <button
               onClick={toggleCollapse}
               className={cn(
@@ -400,14 +400,14 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               <svg
-                className={cn('h-5 w-5 transition-transform', collapsed && 'rotate-180')}
+                className={cn('h-5 w-5 transition-transform flex-shrink-0', collapsed && 'rotate-180')}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
               </svg>
-              {!collapsed && <span>Collapse</span>}
+              {!collapsed && <span className="truncate">Collapse</span>}
             </button>
           </div>
         )}

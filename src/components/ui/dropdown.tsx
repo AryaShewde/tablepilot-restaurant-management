@@ -46,19 +46,21 @@ export const Dropdown = ({ children }: DropdownProps) => {
 
 export const DropdownTrigger = forwardRef<
   HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuTriggerC> & { asChild?: boolean }
->(({ className, asChild = true, children, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof DropdownMenuTriggerC>
+>(({ className, asChild = false, children, ...props }, ref) => {
+  if (asChild) {
+    return (
+      <DropdownMenuTriggerC ref={ref} asChild className={cn(className)} {...props}>
+        {children}
+      </DropdownMenuTriggerC>
+    );
+  }
+
   return (
     <DropdownMenuTriggerC asChild>
-      {asChild ? (
-        <Button ref={ref} className={cn(className)} {...props}>
-          {children}
-        </Button>
-      ) : (
-        <Button ref={ref} className={cn(className)} {...props}>
-          {children}
-        </Button>
-      )}
+      <Button ref={ref} className={cn(className)} {...props}>
+        {children}
+      </Button>
     </DropdownMenuTriggerC>
   );
 });

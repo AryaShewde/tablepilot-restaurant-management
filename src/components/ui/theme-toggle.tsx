@@ -5,10 +5,9 @@ import { Button } from './button';
 import { Sun, Moon } from 'lucide-react';
 
 export function ThemeToggle() {
-  const { toggleTheme, resolvedTheme } = useTheme();
+  const { toggleTheme, resolvedTheme, mounted } = useTheme();
 
-  // During SSR/static generation, return a neutral button to avoid hydration mismatch
-  if (typeof window === 'undefined') {
+  if (!mounted) {
     return (
       <Button variant="ghost" size="icon" aria-label="Toggle theme" disabled>
         <Sun className="h-5 w-5" />

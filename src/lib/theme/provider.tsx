@@ -9,6 +9,7 @@ interface ThemeContextType {
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
   resolvedTheme: Theme;
+  mounted: boolean;
 }
 
 const defaultContext: ThemeContextType = {
@@ -16,6 +17,7 @@ const defaultContext: ThemeContextType = {
   setTheme: () => {},
   toggleTheme: () => {},
   resolvedTheme: 'light',
+  mounted: false,
 };
 
 const ThemeContext = createContext<ThemeContextType>(defaultContext);
@@ -29,22 +31,34 @@ function getInitialTheme(): Theme {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
+  const [mounted, setMounted] = useState(false);
+
+  // Initialize on client
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    // Apply initial theme
+    const root = document.documentElement;
+    const initialTheme = getInitialTheme();
+    setTheme(initialTheme);
+    root.classList.toggle('dark', initialTheme === 'dark');
+  }, []);
 
   // Apply theme changes to DOM and localStorage - runs when theme changes
   useEffect(() => {
+    if (!mounted) return;
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('theme', theme);
-  }, [theme]);
+  }, [theme, mounted]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  // Always provide the context with current theme values
-  // During SSR, the initial theme from getInitialTheme() is used (light by default)
-  // On client, it updates with the real theme from localStorage/system preference
-  const contextValue = { theme, setTheme, toggleTheme, resolvedTheme: theme };
+  // During SSR, provide light theme; on client, provide actual theme
+  const contextValue = { theme, setTheme, toggleTheme, resolvedTheme: theme, mounted };
 
   return (
     <ThemeContext.Provider value={contextValue}>
